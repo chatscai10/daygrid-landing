@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日格 — 你的習慣，一格一格亮起來</title>
+<meta name="description" content="一次買斷、沒有訂閱、沒有帳號的習慣追蹤 App。像 GitHub 的綠格子牆一樣，把每天的堅持點成一整面牆。">
+<meta property="og:title" content="日格 — 你的習慣，一格一格亮起來">
+<meta property="og:description" content="一次買斷、沒有訂閱、沒有帳號的習慣追蹤 App。留 Email，上架第一天拿早鳥價。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='8' width='38' height='38' rx='8' fill='%2322c55e'/><rect x='54' y='8' width='38' height='38' rx='8' fill='%2386efac'/><rect x='8' y='54' width='38' height='38' rx='8' fill='%23bbf7d0'/><rect x='54' y='54' width='38' height='38' rx='8' fill='%2322c55e'/></svg>">
+<!-- GA4 佔位：拿到 Measurement ID 後取消註解並替換 G-XXXXXXX
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXX');</script>
+-->
+<style>
+:root{
+  --bg:#0b1220;--panel:#111a2c;--text:#e6edf7;--muted:#9db0c9;
+  --green:#22c55e;--green-soft:#16a34a;--cell:#1c2a42;--line:#22304b;
+  --accent:#4ade80;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#f7faf7;--panel:#ffffff;--text:#14201a;--muted:#4b5f55;
+  --cell:#e3ece4;--line:#d7e2d8;}
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.75;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+section{padding:64px 0}
+h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.3;font-weight:800}
+h2{font-size:clamp(1.3rem,4vw,1.7rem);margin-bottom:16px;font-weight:700}
+p{color:var(--muted);font-size:1.02rem}
+.hero{padding:88px 0 56px;text-align:center}
+.hero p.sub{margin:20px auto 0;max-width:34em;font-size:1.1rem}
+.grid-wall{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;
+  margin:40px auto 8px;max-width:560px}
+.grid-wall .c{aspect-ratio:1/1;border-radius:3px;background:var(--cell);
+  transition:background .6s ease, box-shadow .6s ease}
+.grid-wall .c.on{background:var(--green);box-shadow:0 0 6px rgba(34,197,94,.45)}
+.grid-wall .c.on.l1{background:#166534}.grid-wall .c.on.l2{background:#16a34a}
+.grid-wall .c.on.l3{background:#22c55e}.grid-wall .c.on.l4{background:#4ade80}
+.cta-box{margin:36px auto 0;max-width:460px}
+.cta-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cta-form input[type=email]{flex:1 1 220px;padding:14px 16px;border-radius:12px;
+  border:1px solid var(--line);background:var(--panel);color:var(--text);
+  font-size:1rem;outline:none}
+.cta-form input[type=email]:focus{border-color:var(--green)}
+.btn{padding:14px 26px;border-radius:12px;border:none;cursor:pointer;
+  background:var(--green);color:#052e12;font-weight:800;font-size:1.05rem;
+  transition:transform .15s ease, background .15s ease}
+.btn:hover{background:var(--accent);transform:translateY(-1px)}
+.cta-note{margin-top:12px;font-size:.88rem;color:var(--muted)}
+.price{color:var(--accent);font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:28px;margin-top:20px}
+.card h3{font-size:1.12rem;margin-bottom:8px;color:var(--text)}
+.card p{font-size:.98rem}
+.tag{display:inline-block;font-size:.8rem;letter-spacing:.14em;color:var(--accent);
+  font-weight:700;margin-bottom:10px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:700;color:var(--text);list-style:none}
+.faq summary::before{content:"＋ ";color:var(--accent)}
+.faq details[open] summary::before{content:"－ "}
+.faq p{margin-top:8px}
+footer{padding:48px 0 64px;text-align:center;font-size:.85rem;color:var(--muted)}
+footer a{color:var(--muted)}
+.center{text-align:center}
+</style>
+</head>
+<body>
+
+<section class="hero wrap">
+  <span class="tag">日格 · 繁中習慣追蹤 App（開發中）</span>
+  <h1>你的習慣，<br>一格一格亮起來</h1>
+  <p class="sub">一次買斷、沒有訂閱、沒有帳號的習慣追蹤 App。<br>
+  像 GitHub 的綠格子牆一樣，把每天的堅持點成一整面牆。</p>
+
+  <div class="grid-wall" id="wall" aria-hidden="true"></div>
+
+  <div class="cta-box" id="cta">
+    <form class="cta-form" action="https://formsubmit.co/1@eat-g.com" method="POST">
+      <input type="hidden" name="_subject" value="日格早鳥名單 +1">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://chatscai10.github.io/daygrid-landing/thanks.html">
+      <input type="text" name="_honey" style="display:none">
+      <input type="hidden" name="utm" id="utmField" value="direct">
+      <input type="email" name="email" required placeholder="你的 Email" aria-label="Email">
+      <button class="btn" type="submit">留 Email，上架第一天拿早鳥價</button>
+    </form>
+    <p class="cta-note">早鳥價 <span class="price">NT$170</span>，一次買斷（正式價 NT$330）。<br>
+    不寄廣告信，只寄一封上架通知。</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>又一個要月費的習慣 App？我們也受夠了</h2>
+  <p>打開 App Store 搜「習慣追蹤」，前十名幾乎全是訂閱制——
+  免費版給你三個習慣，想多加一個？月費請。想看年度統計？月費請。
+  想換個主題色？月費請。</p>
+  <p style="margin-top:12px">養習慣是一輩子的事，
+  但沒有人想為了「打勾」付一輩子的錢。</p>
+</section>
+
+<section class="wrap">
+  <h2>一面牆，看見你的堅持</h2>
+  <p>每完成一天，就點亮一格。連續一個月，就是一排；堅持一年，
+  就是一整面牆。</p>
+  <p style="margin-top:12px">不靠連續天數綁架你——斷一天，
+  格子牆還在，<strong style="color:var(--text)">你的努力不會歸零</strong>。</p>
+</section>
+
+<section class="wrap">
+  <h2>為什麼選日格</h2>
+  <div class="card">
+    <h3>一次買斷，用到天荒地老</h3>
+    <p>NT$330 一次付清（早鳥 NT$170）。沒有訂閱、沒有解鎖、
+    沒有「進階版」。以後的新功能，都是你的。</p>
+  </div>
+  <div class="card">
+    <h3>跨裝置同步，不用註冊任何帳號</h3>
+    <p>資料存在你的 iPhone 和你自己的 iCloud。換手機、加 iPad，
+    打開就同步。我們沒有伺服器，也不想要你的資料。</p>
+  </div>
+  <div class="card">
+    <h3>戒壞習慣也能用格子</h3>
+    <p>反向格子：沒抽菸、沒熬夜的那天才點亮。
+    數量型打卡：一天讀 3 章就記 3 格，不是只能打一次勾。
+    加上繁中原生介面、農曆與節氣、年度格子牆回顧分享圖——
+    這是為說中文的你做的習慣 App。</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>你的習慣，只有你知道</h2>
+  <p>無帳號、無註冊、無追蹤。App Store 隱私標籤會是全綠的
+  「不收集任何資料」。習慣是很私人的事，本來就不該經過任何人的
+  伺服器。</p>
+</section>
+
+<section class="wrap faq">
+  <h2>常見問題</h2>
+  <details>
+    <summary>真的不是訂閱制？</summary>
+    <p>真的。一次買斷，含未來更新。如果哪天我們改成訂閱制，
+    你有權對著這一頁截圖罵我們。</p>
+  </details>
+  <details>
+    <summary>什麼時候上架？</summary>
+    <p>留 Email 的人會第一個知道。目標是 45 天內上 App Store。</p>
+  </details>
+  <details>
+    <summary>有 Android 版嗎？</summary>
+    <p>先做 iOS（含 iPad 與 Widget）。Android 在規劃中，
+    上架後依需求決定。</p>
+  </details>
+  <details>
+    <summary>資料會不會不見？</summary>
+    <p>資料在你手機本地 + 你自己的 iCloud 備份，
+    刪 App 前匯出一鍵完成（CSV）。</p>
+  </details>
+</section>
+
+<section class="wrap center">
+  <h2>上架第一天，用早鳥價開始點格子</h2>
+  <a href="#cta" class="btn" style="display:inline-block;text-decoration:none;margin-top:8px">回到上面留 Email</a>
+</section>
+
+<footer class="wrap">
+  <p>「日格」為暫定名稱 · © 2026</p>
+  <p style="margin-top:6px">隱私聲明：本頁只收你自願留下的 Email，
+  僅用於上架通知，可隨時退訂。</p>
+</footer>
+
+<script>
+// 格子牆動畫：140 格，隨機漸進點亮
+(function(){
+  var wall=document.getElementById('wall');
+  var total=140,cells=[];
+  for(var i=0;i<total;i++){
+    var d=document.createElement('div');d.className='c';
+    wall.appendChild(d);cells.push(d);
+  }
+  var order=cells.map(function(c,i){return i}).sort(function(){return Math.random()-.5});
+  var lit=0,target=Math.floor(total*0.62);
+  var t=setInterval(function(){
+    if(lit>=target){clearInterval(t);return}
+    var c=cells[order[lit]];
+    c.className='c on l'+(1+Math.floor(Math.random()*4));
+    lit++;
+  },38);
+})();
+// UTM 記錄：來源寫入表單隱藏欄位，名單可分來源計轉換
+(function(){
+  var p=new URLSearchParams(location.search);
+  var src=p.get('utm_source'),camp=p.get('utm_campaign');
+  if(src){document.getElementById('utmField').value=src+(camp?'/'+camp:'');}
+})();
+</script>
+</body>
+</html>
